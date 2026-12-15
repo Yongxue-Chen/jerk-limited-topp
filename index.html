@@ -33,35 +33,38 @@
       </p>
     </header>
 
+    <p class="takeaway">Our solver was <strong>fastest on all 240 shared-grid benchmark instances</strong> and produced trajectories with <strong>equal or shorter travel times</strong> than the baselines on matching discretizations.</p>
+
     <figure class="overview" aria-labelledby="tradeoff-caption">
-      <a href="assets/tradeoff.webp" aria-label="Open Figure 2 at full resolution">
+      <a href="assets/tradeoff.webp" aria-label="Open the speed and solution quality plot at full resolution">
         <img src="assets/tradeoff.webp" width="1440" height="980" alt="Solve time versus travel-time excess at N = 4,000. The proposed solver is at the lower left in both the kinematic and torque-limited settings.">
       </a>
-      <figcaption id="tradeoff-caption"><strong>Fig. 2.</strong> Solve time versus travel-time excess at <i>N</i> = 4,000. Lower is better on both axes.</figcaption>
+      <figcaption id="tradeoff-caption"><strong>Speed and solution quality.</strong> Solve time versus travel-time excess at <i>N</i> = 4,000. Lower is better on both axes.</figcaption>
     </figure>
-    <p class="takeaway">Our solver was fastest on all 240 shared-grid benchmark instances, with a <strong>2.2–3.3× median speedup</strong> over the fastest baseline across settings and equal or shorter travel times on matching discretizations.</p>
 
     <section id="abstract">
       <h2>Abstract</h2>
-      <p>Time-optimal path parameterization finds how fast a robot can traverse a given path under velocity, acceleration, jerk, and torque limits. Jerk limits make the problem nonconvex. We exploit the fact that each discretized constraint involves at most three neighboring squared-speed samples to build a fast direct solver and a global optimality certificate for the discretized problem.</p>
+      <p>Time-optimal path parameterization with jerk limits is nonconvex: existing methods approximate jerk constraints or rely on slow general-purpose solvers.</p>
+      <p>Exploiting the fact that every discretized constraint couples at most three consecutive squared-speed samples, we develop a direct solver and an optimality certificate. First, a feasible primal–dual interior-point method solves the nonconvex problem via pentadiagonal Newton systems in <i>O</i>(<i>Nm</i>) time per iteration (<i>N</i> samples, <i>m</i> axes), initialized from a scaled lattice-based bound omitting upper jerk limits. Second, a closed-form multiplier map produces dual variables of a known convex relaxation, yielding an <i>O</i>(<i>Nm</i>) lower bound on optimal travel time without solving the relaxation, plus a pointwise sign test for global optimality and relaxation exactness.</p>
+      <p>Against eight published methods and two nonlinear solvers on 240 six-axis instances with velocity, acceleration, jerk, and torque limits, ours is fastest on every shared-grid instance (2.2–3.3× median speedup over the fastest baseline) with equal or shorter travel times on matching discretizations. The closed-form certificate proves optimality of the discretized problem within a 10<sup>−6</sup> relative gap on 98% of instances, and local repair certifies the remainder to 3.6 × 10<sup>−7</sup>. UR10e hardware experiments confirm direct executability with sub-milliradian joint tracking error.</p>
     </section>
 
     <section id="method">
       <h2>Method</h2>
-      <p>A feasible primal–dual interior-point method solves pentadiagonal Newton systems in <i>O</i>(<i>Nm</i>) time per iteration for <i>N</i> samples and <i>m</i> axes. A closed-form map from the solver’s multipliers gives a lower bound on the optimal travel time. A pointwise sign test checks the certificate in <i>O</i>(<i>Nm</i>) time.</p>
+      <p>Given a geometric path and joint limits, the solver starts from a feasible speed profile obtained by scaling a lattice-based bound, then computes Newton updates for the original nonlinear jerk constraints. The certificate compares the planned travel time with a lower bound for the discretized problem, giving a bound on how much faster any feasible traversal could be.</p>
     </section>
 
     <section id="results">
       <h2>Results</h2>
       <p>The six-axis benchmark covers kinematic and torque-limited settings at 1,000 and 4,000 grid samples. At 4,000 samples, the proposed central-factor solver had a median travel-time excess of <strong>0.001%</strong> in both settings.</p>
       <figure>
-        <a href="assets/timing.webp" aria-label="Open Figure 1 at full resolution">
+        <a href="assets/timing.webp" aria-label="Open the solve-time comparison at full resolution">
           <img src="assets/timing.webp" width="1440" height="1155" alt="The proposed solver has the shortest per-instance solve times in both grid settings." loading="lazy">
         </a>
-        <figcaption><strong>Fig. 1.</strong> Per-instance solve times and medians at both grid sizes. The vertical axis is logarithmic.</figcaption>
+        <figcaption><strong>Solve-time comparison.</strong> Per-instance solve times and medians at both grid sizes. The vertical axis is logarithmic.</figcaption>
       </figure>
 
-      <h3>Table 2. Solve time and travel-time excess</h3>
+      <h3>Solve time and travel-time excess</h3>
       <p>Medians over 60 cases per setting. ΔT is the percentage of travel time above the best feasible solution for each instance.</p>
       <div class="table-controls" hidden>
         <label for="benchmark-setting">Constraint setting</label>
@@ -117,10 +120,10 @@
       <p class="table-note">Time is in ms unless marked s. Ratios are medians of per-instance solve times relative to Ours (ε = 10<sup>−9</sup>). Two-step LP gives the range across three methods. TOTP-SPLP imposes zero endpoint acceleration. SLP reached its iteration limit on one torque case per grid. An em dash denotes an unavailable comparison.</p>
 
       <figure>
-        <a href="assets/scaling.webp" aria-label="Open Figure 5 at full resolution">
+        <a href="assets/scaling.webp" aria-label="Open the grid scaling plot at full resolution">
           <img src="assets/scaling.webp" width="1440" height="774" alt="Median solve time and interior-point iteration count as the grid grows to 16,000 samples." loading="lazy">
         </a>
-        <figcaption><strong>Fig. 5.</strong> Median solve time and interior-point iterations as grid size increases. Median solve time is 0.13–0.28 s at <i>N</i> = 16,000.</figcaption>
+        <figcaption><strong>Scaling with grid size.</strong> Median solve time and interior-point iterations as grid size increases. Median solve time is 0.13–0.28 s at <i>N</i> = 16,000.</figcaption>
       </figure>
     </section>
 
