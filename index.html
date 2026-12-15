@@ -17,6 +17,7 @@
   <nav class="page-width" aria-label="Page sections">
     <a href="#abstract">Abstract</a>
     <a href="#results">Results</a>
+    <a href="#scalability">Scalability</a>
     <a href="#citation">Citation</a>
   </nav>
 
@@ -59,7 +60,7 @@
       </figure>
 
       <h3>Solve time and travel-time excess</h3>
-      <p>Medians over 60 cases per setting. ΔT is the percentage of travel time above the best feasible solution for each instance.</p>
+      <p>Each setting contains 60 instances. <strong>Time</strong> is the median solve time (ms unless marked s). <strong>Ratio</strong> is the median of the per-instance solve-time ratios relative to our solver (ε = 10<sup>−9</sup>). <strong>ΔT</strong> is the median percentage by which travel time exceeds the best feasible travel time for each instance.</p>
       <div class="table-controls" hidden>
         <label for="benchmark-setting">Constraint setting</label>
         <select id="benchmark-setting">
@@ -111,13 +112,16 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">Time is in ms unless marked s. Ratios are medians of per-instance solve times relative to Ours (ε = 10<sup>−9</sup>). Two-step LP gives the range across three methods. TOTP-SPLP imposes zero endpoint acceleration. SLP reached its iteration limit on one torque case per grid. An em dash denotes an unavailable comparison.</p>
+    </section>
 
+    <section id="scalability">
+      <h2>Scalability</h2>
+      <p>At <i>N</i> = 16,000, median solve time ranges from 0.13 to 0.28 s across settings.</p>
       <figure>
         <a href="assets/scaling.webp" aria-label="Open the grid scaling plot at full resolution">
           <img src="assets/scaling.webp" width="1440" height="774" alt="Median solve time and interior-point iteration count as the grid grows to 16,000 samples." loading="lazy">
         </a>
-        <figcaption><strong>Scaling with grid size.</strong> Median solve time and interior-point iterations as grid size increases. Median solve time is 0.13–0.28 s at <i>N</i> = 16,000.</figcaption>
+        <figcaption>Median solve time and interior-point iterations as grid size increases.</figcaption>
       </figure>
     </section>
 

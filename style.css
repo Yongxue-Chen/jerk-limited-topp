@@ -33,7 +33,7 @@ nav a { color: #505050; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 main { padding-bottom: 3rem; }
 .paper-header { padding-block: 2.5rem 1.2rem; text-align: center; }
-.venue, .affiliation, figcaption, .table-note, .code-note { color: #555; font-size: .9rem; }
+.venue, .affiliation, figcaption, .code-note { color: #555; font-size: .9rem; }
 h1 {
   margin: .55rem auto .9rem;
   font-size: clamp(1.8rem, 4.5vw, 2.55rem);
@@ -67,7 +67,6 @@ th, td { padding: .35rem .55rem; }
 thead tr:last-child th, td { text-align: right; }
 tbody th, .method-column { text-align: left; }
 tbody tr { border-bottom: 1px solid #e5e5e5; }
-.table-note { margin-bottom: 1.4rem; }
 
 .bibtex pre { margin: 0; padding: .9rem; overflow: auto; background: #f6f6f6; font-size: .8rem; }
 .bibtex button { margin-top: .5rem; font-size: .86rem; }
