@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fast direct solver and a global optimality certificate for jerk-limited time-optimal path parameterization.">
+  <meta name="citation_title" content="Fast Jerk-Limited Time-Optimal Path Parameterization with Global Optimality Certificates">
+  <meta name="citation_author" content="Chen, Yongxue">
+  <meta name="citation_author" content="Ding, Ye">
+  <meta name="citation_arxiv_id" content="2612.21150">
+  <title>Fast Jerk-Limited Time-Optimal Path Parameterization</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="#main"><span class="mark" aria-hidden="true">↗</span> Jerk-Limited TOPP</a>
+      <div class="nav-links">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Cite</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Robotics preprint <span> / </span> arXiv:2612.21150</p>
+          <h1>Fast Jerk-Limited Time-Optimal Path Parameterization <em>with Global Optimality Certificates</em></h1>
+          <p class="authors">Yongxue Chen <span aria-hidden="true">·</span> Ye Ding</p>
+          <p class="affiliation">Shanghai Jiao Tong University</p>
+          <div class="actions">
+            <a class="button primary" href="https://arxiv.org/abs/2612.21150">Read on arXiv <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://arxiv.org/pdf/2612.21150v1">PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="lead-figure">
+          <div class="figure-head"><span>Speed vs. solution quality</span><span>Fig. 2</span></div>
+          <a href="assets/tradeoff.webp" aria-label="Open Figure 2 at full resolution">
+            <img src="assets/tradeoff.webp" width="1440" height="980" alt="Scatter plot at N = 4,000. The proposed solver lies in the lower-left corner, with shorter solve times and low travel-time excess.">
+          </a>
+          <figcaption>Across the <i>N</i> = 4,000 benchmark instances, lower solve time and lower travel-time excess are better.</figcaption>
+        </figure>
+      </div>
+      <dl class="wrap metrics">
+        <div><dt>Median speedup</dt><dd class="value">2.2–3.3×</dd><dd class="detail">Over the fastest baseline across benchmark settings</dd></div>
+        <div><dt>Shared-grid benchmark</dt><dd class="value">240 / 240</dd><dd class="detail">Instances with the fastest solve time</dd></div>
+        <div><dt>Travel-time excess</dt><dd class="value">0.001%</dd><dd class="detail">Median at <i>N</i> = 4,000 with the central-factor solver, in both constraint settings</dd></div>
+      </dl>
+    </section>
+
+    <section id="method" class="wrap content-section">
+      <div class="section-intro">
+        <p class="eyebrow">Method</p>
+        <h2>Solve directly. Certify from the multipliers.</h2>
+        <p>Given a geometric robot path, the solver computes a traversal that minimizes travel time subject to velocity, acceleration, jerk, and joint torque limits.</p>
+      </div>
+      <div class="method-grid">
+        <article>
+          <h3>Feasible interior-point solver</h3>
+          <p>Each discretized constraint involves at most three neighboring squared-speed samples. This structure yields pentadiagonal Newton systems and <i>O</i>(<i>Nm</i>) work per iteration for <i>N</i> samples and <i>m</i> axes.</p>
+        </article>
+        <article>
+          <h3>Global optimality certificate</h3>
+          <p>A closed-form map from the solver’s multipliers yields a lower bound on the optimal travel time of the discretized problem. A pointwise sign test checks the certificate in <i>O</i>(<i>Nm</i>) time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="results" class="results-section">
+      <div class="wrap content-section">
+        <div class="section-intro">
+          <p class="eyebrow">Benchmark results</p>
+          <h2>Fast solves. Near-optimal travel times.</h2>
+          <p>The six-axis benchmark covers kinematic and torque-limited settings at 1,000 and 4,000 grid samples. Travel times match or improve on the baselines when compared on matching discretizations.</p>
+        </div>
+        <div class="result-grid">
+          <figure class="result-card">
+            <div class="figure-head"><span>Solve time across instances</span><span>Fig. 1</span></div>
+            <a href="assets/timing.webp" aria-label="Open Figure 1 at full resolution">
+              <img src="assets/timing.webp" width="1440" height="1155" alt="Per-instance solve times and medians on logarithmic axes for N = 1,000 and N = 4,000. The proposed solver has the shortest solve times." loading="lazy">
+            </a>
+            <figcaption>Per-instance solve times and medians at both grid sizes. The vertical axis is logarithmic.</figcaption>
+          </figure>
+          <figure class="result-card" id="scaling">
+            <div class="figure-head"><span>Scaling with grid size</span><span>Fig. 5</span></div>
+            <a href="assets/scaling.webp" aria-label="Open Figure 5 at full resolution">
+              <img src="assets/scaling.webp" width="1440" height="774" alt="Scaling to 16,000 samples. The left panel shows median solve time increasing with grid size, and the right panel shows a smaller increase in iteration count." loading="lazy">
+            </a>
+            <figcaption>Median solve time reaches 0.13–0.28 s at <i>N</i> = 16,000. The fitted solve-time exponent ranges from 1.13 to 1.30 across settings.</figcaption>
+          </figure>
+        </div>
+
+        <section class="table-card" aria-labelledby="benchmark-title">
+          <div class="table-heading">
+            <span class="eyebrow">Table 2</span>
+            <h3 id="benchmark-title">Solve time and travel-time excess by method</h3>
+            <p>Medians over 60 cases per setting. ΔT is the percentage of travel time above the best feasible solution for each instance.</p>
+          </div>
+          <div class="table-controls" hidden>
+            <label for="benchmark-setting">Constraint setting</label>
+            <select id="benchmark-setting">
+              <option value="torque">Torque limits · 10 kg payload</option>
+              <option value="kinematic">Kinematic limits</option>
+            </select>
+          </div>
+          <div class="table-scroll" data-setting="torque" tabindex="0" role="region" aria-label="With torque limits (10 kg payload) benchmark table">
+            <table>
+              <caption>With torque limits (10 kg payload)</caption>
+              <thead>
+                <tr><th class="method-column" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3"><i>N</i> = 1,000</th><th scope="colgroup" colspan="3"><i>N</i> = 4,000</th></tr>
+                <tr><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−9</sup>)</th><td>8.24</td><td>1</td><td>0.007</td><td>36.8</td><td>1</td><td>0.001</td></tr>
+                <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−5</sup>)</th><td>7.07</td><td>0.86</td><td>0.007</td><td>32.4</td><td>0.90</td><td>0.001</td></tr>
+                <tr class="proposed"><th scope="row">Ours, neighbor mean</th><td>8.98</td><td>1.07</td><td>0.000</td><td>41.6</td><td>1.12</td><td>0.000</td></tr>
+                <tr><th scope="row">TOPP3-RA-IRC, 1 round</th><td>22.4</td><td>2.68</td><td>3.010</td><td>82.0</td><td>2.16</td><td>2.320</td></tr>
+                <tr><th scope="row">TOPP3-RA-IRC, 3 rounds</th><td>61.5</td><td>7.33</td><td>0.872</td><td>229</td><td>5.97</td><td>0.572</td></tr>
+                <tr><th scope="row">Two-step LP</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">Convex relaxation</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">SLP</th><td>0.424 s</td><td>54</td><td>0.000</td><td>5.75 s</td><td>162</td><td>0.000</td></tr>
+                <tr><th scope="row">TOTP-SPLP</th><td>3.62 s</td><td>457</td><td>4.854</td><td>53.1 s</td><td>1416</td><td>7.104</td></tr>
+                <tr><th scope="row">Sequential</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">IPOPT</th><td>1.72 s</td><td>210</td><td>0.007</td><td>10.1 s</td><td>280</td><td>0.001</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll" data-setting="kinematic" tabindex="0" role="region" aria-label="Kinematic problem benchmark table">
+            <table>
+              <caption>Kinematic problem</caption>
+              <thead>
+                <tr><th class="method-column" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3"><i>N</i> = 1,000</th><th scope="colgroup" colspan="3"><i>N</i> = 4,000</th></tr>
+                <tr><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−9</sup>)</th><td>6.00</td><td>1</td><td>0.008</td><td>27.0</td><td>1</td><td>0.001</td></tr>
+                <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−5</sup>)</th><td>5.15</td><td>0.85</td><td>0.008</td><td>23.8</td><td>0.88</td><td>0.001</td></tr>
+                <tr class="proposed"><th scope="row">Ours, neighbor mean</th><td>6.89</td><td>1.13</td><td>0.000</td><td>31.2</td><td>1.16</td><td>0.000</td></tr>
+                <tr><th scope="row">TOPP3-RA-IRC, 1 round</th><td>19.8</td><td>3.29</td><td>2.574</td><td>72.0</td><td>2.60</td><td>2.457</td></tr>
+                <tr><th scope="row">TOPP3-RA-IRC, 3 rounds</th><td>53.5</td><td>8.86</td><td>0.741</td><td>198</td><td>7.06</td><td>0.574</td></tr>
+                <tr><th scope="row">Two-step LP</th><td>213–256</td><td>34–41</td><td>1.773</td><td>2.5–3.3 s</td><td>86–120</td><td>1.772</td></tr>
+                <tr><th scope="row">Convex relaxation</th><td>152</td><td>26</td><td>0.008</td><td>0.859 s</td><td>33</td><td>0.001</td></tr>
+                <tr><th scope="row">SLP</th><td>306</td><td>50</td><td>0.000</td><td>4.05 s</td><td>142</td><td>0.000</td></tr>
+                <tr><th scope="row">TOTP-SPLP</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">Sequential</th><td>9.74 s</td><td>1583</td><td>0.000</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">IPOPT</th><td>0.900 s</td><td>152</td><td>0.008</td><td>5.41 s</td><td>202</td><td>0.001</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Time is in ms unless marked s. Ratios are medians of per-instance solve times relative to Ours (ε = 10<sup>−9</sup>). Two-step LP gives the range across three methods. TOTP-SPLP imposes zero endpoint acceleration. SLP reached its iteration limit on one torque case per grid. An em dash denotes an unavailable comparison.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="citation" class="wrap content-section citation">
+      <div class="section-intro">
+        <p class="eyebrow">Citation</p>
+        <h2>Cite this work</h2>
+        <p>The research code will be released after publication.</p>
+      </div>
+      <div class="bibtex">
+        <div class="bibtex-head"><span>BibTeX</span><button type="button" id="copy-citation" hidden>Copy</button></div>
+        <pre><code id="bibtex-text">@misc{chen2026jerklimited,
+  title         = {Fast Jerk-Limited Time-Optimal Path Parameterization
+                   with Global Optimality Certificates},
+  author        = {Chen, Yongxue and Ding, Ye},
+  year          = {2026},
+  eprint        = {2612.21150},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.21150}
+}</code></pre>
+        <span id="copy-status" class="sr-only" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>Yongxue Chen and Ye Ding</span><a href="https://arxiv.org/abs/2612.21150v1">arXiv:2612.21150v1 <span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
