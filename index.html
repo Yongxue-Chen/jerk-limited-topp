@@ -54,67 +54,69 @@
 
     <section id="results">
       <h2>Results</h2>
-      <p>The six-axis benchmark covers kinematic and torque-limited settings at 1,000 and 4,000 grid samples.</p>
-      <figure>
-        <a href="assets/timing.webp" aria-label="Open the solve-time comparison at full resolution">
-          <img src="assets/timing.webp" width="1440" height="1155" alt="The proposed solver has the shortest per-instance solve times in both grid settings." loading="lazy">
-        </a>
-        <figcaption><strong>Solve-time comparison.</strong> Per-instance solve times and medians at both grid sizes. The vertical axis is logarithmic.</figcaption>
-      </figure>
+      <section id="benchmark" aria-labelledby="benchmark-heading">
+        <h3 id="benchmark-heading">Solve time and travel-time excess</h3>
+        <p>The six-axis benchmark covers kinematic and torque-limited settings at 1,000 and 4,000 grid samples.</p>
+        <figure>
+          <a href="assets/timing.webp" aria-label="Open the solve-time comparison at full resolution">
+            <img src="assets/timing.webp" width="1440" height="1155" alt="The proposed solver has the shortest per-instance solve times in both grid settings." loading="lazy">
+          </a>
+          <figcaption><strong>Solve-time comparison.</strong> Per-instance solve times and medians at both grid sizes. The vertical axis is logarithmic.</figcaption>
+        </figure>
 
-      <h3>Solve time and travel-time excess</h3>
-      <p>Each setting contains 60 instances. <strong>Time</strong> is the median solve time (ms unless marked s). <strong>Ratio</strong> is the median of the per-instance solve-time ratios relative to our solver (ε = 10<sup>−9</sup>). <strong>ΔT</strong> is the median percentage by which travel time exceeds the best feasible travel time for each instance.</p>
-      <div class="table-controls" hidden>
-        <label for="benchmark-setting">Constraint setting</label>
-        <select id="benchmark-setting">
-          <option value="torque">Torque limits · 10 kg payload</option>
-          <option value="kinematic">Kinematic limits</option>
-        </select>
-      </div>
-      <div class="table-scroll" data-setting="torque" tabindex="0" role="region" aria-label="With torque limits (10 kg payload) benchmark table">
-        <table>
-          <caption>With torque limits (10 kg payload)</caption>
-          <thead>
-            <tr><th class="method-column" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3"><i>N</i> = 1,000</th><th scope="colgroup" colspan="3"><i>N</i> = 4,000</th></tr>
-            <tr><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th></tr>
-          </thead>
-          <tbody>
-            <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−9</sup>)</th><td>8.24</td><td>1</td><td>0.007</td><td>36.8</td><td>1</td><td>0.001</td></tr>
-            <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−5</sup>)</th><td>7.07</td><td>0.86</td><td>0.007</td><td>32.4</td><td>0.90</td><td>0.001</td></tr>
-            <tr class="proposed"><th scope="row">Ours, neighbor mean</th><td>8.98</td><td>1.07</td><td>0.000</td><td>41.6</td><td>1.12</td><td>0.000</td></tr>
-            <tr><th scope="row">TOPP3-RA-IRC, 1 round</th><td>22.4</td><td>2.68</td><td>3.010</td><td>82.0</td><td>2.16</td><td>2.320</td></tr>
-            <tr><th scope="row">TOPP3-RA-IRC, 3 rounds</th><td>61.5</td><td>7.33</td><td>0.872</td><td>229</td><td>5.97</td><td>0.572</td></tr>
-            <tr><th scope="row">Two-step LP</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><th scope="row">Convex relaxation</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><th scope="row">SLP</th><td>0.424 s</td><td>54</td><td>0.000</td><td>5.75 s</td><td>162</td><td>0.000</td></tr>
-            <tr><th scope="row">TOTP-SPLP</th><td>3.62 s</td><td>457</td><td>4.854</td><td>53.1 s</td><td>1416</td><td>7.104</td></tr>
-            <tr><th scope="row">Sequential</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><th scope="row">IPOPT</th><td>1.72 s</td><td>210</td><td>0.007</td><td>10.1 s</td><td>280</td><td>0.001</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="table-scroll" data-setting="kinematic" tabindex="0" role="region" aria-label="Kinematic problem benchmark table">
-        <table>
-          <caption>Kinematic problem</caption>
-          <thead>
-            <tr><th class="method-column" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3"><i>N</i> = 1,000</th><th scope="colgroup" colspan="3"><i>N</i> = 4,000</th></tr>
-            <tr><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th></tr>
-          </thead>
-          <tbody>
-            <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−9</sup>)</th><td>6.00</td><td>1</td><td>0.008</td><td>27.0</td><td>1</td><td>0.001</td></tr>
-            <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−5</sup>)</th><td>5.15</td><td>0.85</td><td>0.008</td><td>23.8</td><td>0.88</td><td>0.001</td></tr>
-            <tr class="proposed"><th scope="row">Ours, neighbor mean</th><td>6.89</td><td>1.13</td><td>0.000</td><td>31.2</td><td>1.16</td><td>0.000</td></tr>
-            <tr><th scope="row">TOPP3-RA-IRC, 1 round</th><td>19.8</td><td>3.29</td><td>2.574</td><td>72.0</td><td>2.60</td><td>2.457</td></tr>
-            <tr><th scope="row">TOPP3-RA-IRC, 3 rounds</th><td>53.5</td><td>8.86</td><td>0.741</td><td>198</td><td>7.06</td><td>0.574</td></tr>
-            <tr><th scope="row">Two-step LP</th><td>213–256</td><td>34–41</td><td>1.773</td><td>2.5–3.3 s</td><td>86–120</td><td>1.772</td></tr>
-            <tr><th scope="row">Convex relaxation</th><td>152</td><td>26</td><td>0.008</td><td>0.859 s</td><td>33</td><td>0.001</td></tr>
-            <tr><th scope="row">SLP</th><td>306</td><td>50</td><td>0.000</td><td>4.05 s</td><td>142</td><td>0.000</td></tr>
-            <tr><th scope="row">TOTP-SPLP</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><th scope="row">Sequential</th><td>9.74 s</td><td>1583</td><td>0.000</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><th scope="row">IPOPT</th><td>0.900 s</td><td>152</td><td>0.008</td><td>5.41 s</td><td>202</td><td>0.001</td></tr>
-          </tbody>
-        </table>
-      </div>
+        <p>Each setting contains 60 instances. <strong>Time</strong> is the median solve time (ms unless marked s). <strong>Ratio</strong> is the median of the per-instance solve-time ratios relative to our solver (ε = 10<sup>−9</sup>). <strong>ΔT</strong> is the median percentage by which travel time exceeds the best feasible travel time for each instance.</p>
+        <div class="table-controls" hidden>
+          <label for="benchmark-setting">Constraint setting</label>
+          <select id="benchmark-setting">
+            <option value="torque">Torque limits · 10 kg payload</option>
+            <option value="kinematic">Kinematic limits</option>
+          </select>
+        </div>
+        <div class="table-scroll" data-setting="torque" tabindex="0" role="region" aria-label="With torque limits (10 kg payload) benchmark table">
+          <table>
+            <caption>With torque limits (10 kg payload)</caption>
+            <thead>
+              <tr><th class="method-column" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3"><i>N</i> = 1,000</th><th scope="colgroup" colspan="3"><i>N</i> = 4,000</th></tr>
+              <tr><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−9</sup>)</th><td>8.24</td><td>1</td><td>0.007</td><td>36.8</td><td>1</td><td>0.001</td></tr>
+              <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−5</sup>)</th><td>7.07</td><td>0.86</td><td>0.007</td><td>32.4</td><td>0.90</td><td>0.001</td></tr>
+              <tr class="proposed"><th scope="row">Ours, neighbor mean</th><td>8.98</td><td>1.07</td><td>0.000</td><td>41.6</td><td>1.12</td><td>0.000</td></tr>
+              <tr><th scope="row">TOPP3-RA-IRC, 1 round</th><td>22.4</td><td>2.68</td><td>3.010</td><td>82.0</td><td>2.16</td><td>2.320</td></tr>
+              <tr><th scope="row">TOPP3-RA-IRC, 3 rounds</th><td>61.5</td><td>7.33</td><td>0.872</td><td>229</td><td>5.97</td><td>0.572</td></tr>
+              <tr><th scope="row">Two-step LP</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Convex relaxation</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">SLP</th><td>0.424 s</td><td>54</td><td>0.000</td><td>5.75 s</td><td>162</td><td>0.000</td></tr>
+              <tr><th scope="row">TOTP-SPLP</th><td>3.62 s</td><td>457</td><td>4.854</td><td>53.1 s</td><td>1416</td><td>7.104</td></tr>
+              <tr><th scope="row">Sequential</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">IPOPT</th><td>1.72 s</td><td>210</td><td>0.007</td><td>10.1 s</td><td>280</td><td>0.001</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll" data-setting="kinematic" tabindex="0" role="region" aria-label="Kinematic problem benchmark table">
+          <table>
+            <caption>Kinematic problem</caption>
+            <thead>
+              <tr><th class="method-column" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3"><i>N</i> = 1,000</th><th scope="colgroup" colspan="3"><i>N</i> = 4,000</th></tr>
+              <tr><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th><th scope="col">Time</th><th scope="col">Ratio</th><th scope="col">ΔT (%)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−9</sup>)</th><td>6.00</td><td>1</td><td>0.008</td><td>27.0</td><td>1</td><td>0.001</td></tr>
+              <tr class="proposed"><th scope="row">Ours (ε = 10<sup>−5</sup>)</th><td>5.15</td><td>0.85</td><td>0.008</td><td>23.8</td><td>0.88</td><td>0.001</td></tr>
+              <tr class="proposed"><th scope="row">Ours, neighbor mean</th><td>6.89</td><td>1.13</td><td>0.000</td><td>31.2</td><td>1.16</td><td>0.000</td></tr>
+              <tr><th scope="row">TOPP3-RA-IRC, 1 round</th><td>19.8</td><td>3.29</td><td>2.574</td><td>72.0</td><td>2.60</td><td>2.457</td></tr>
+              <tr><th scope="row">TOPP3-RA-IRC, 3 rounds</th><td>53.5</td><td>8.86</td><td>0.741</td><td>198</td><td>7.06</td><td>0.574</td></tr>
+              <tr><th scope="row">Two-step LP</th><td>213–256</td><td>34–41</td><td>1.773</td><td>2.5–3.3 s</td><td>86–120</td><td>1.772</td></tr>
+              <tr><th scope="row">Convex relaxation</th><td>152</td><td>26</td><td>0.008</td><td>0.859 s</td><td>33</td><td>0.001</td></tr>
+              <tr><th scope="row">SLP</th><td>306</td><td>50</td><td>0.000</td><td>4.05 s</td><td>142</td><td>0.000</td></tr>
+              <tr><th scope="row">TOTP-SPLP</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Sequential</th><td>9.74 s</td><td>1583</td><td>0.000</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">IPOPT</th><td>0.900 s</td><td>152</td><td>0.008</td><td>5.41 s</td><td>202</td><td>0.001</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section id="scalability" aria-labelledby="scalability-heading">
         <h3 id="scalability-heading">Scalability</h3>
