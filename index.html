@@ -16,7 +16,6 @@
   <a href="#main" class="skip">Skip to content</a>
   <nav class="page-width" aria-label="Page sections">
     <a href="#abstract">Abstract</a>
-    <a href="#method">Method</a>
     <a href="#results">Results</a>
     <a href="#citation">Citation</a>
   </nav>
@@ -47,11 +46,6 @@
       <p>Time-optimal path parameterization with jerk limits is nonconvex: existing methods approximate jerk constraints or rely on slow general-purpose solvers.</p>
       <p>Exploiting the fact that every discretized constraint couples at most three consecutive squared-speed samples, we develop a direct solver and an optimality certificate. First, a feasible primal–dual interior-point method solves the nonconvex problem via pentadiagonal Newton systems in <i>O</i>(<i>Nm</i>) time per iteration (<i>N</i> samples, <i>m</i> axes), initialized from a scaled lattice-based bound omitting upper jerk limits. Second, a closed-form multiplier map produces dual variables of a known convex relaxation, yielding an <i>O</i>(<i>Nm</i>) lower bound on optimal travel time without solving the relaxation, plus a pointwise sign test for global optimality and relaxation exactness.</p>
       <p>Against eight published methods and two nonlinear solvers on 240 six-axis instances with velocity, acceleration, jerk, and torque limits, ours is fastest on every shared-grid instance (2.2–3.3× median speedup over the fastest baseline) with equal or shorter travel times on matching discretizations. The closed-form certificate proves optimality of the discretized problem within a 10<sup>−6</sup> relative gap on 98% of instances, and local repair certifies the remainder to 3.6 × 10<sup>−7</sup>. UR10e hardware experiments confirm direct executability with sub-milliradian joint tracking error.</p>
-    </section>
-
-    <section id="method">
-      <h2>Method</h2>
-      <p>Given a geometric path and joint limits, the solver starts from a feasible speed profile obtained by scaling a lattice-based bound, then computes Newton updates for the original nonlinear jerk constraints. The certificate compares the planned travel time with a lower bound for the discretized problem, giving a bound on how much faster any feasible traversal could be.</p>
     </section>
 
     <section id="results">
