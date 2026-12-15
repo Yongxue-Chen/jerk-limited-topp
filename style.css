@@ -36,12 +36,13 @@ main { padding-bottom: 3rem; }
 .venue, .affiliation, figcaption, .code-note { color: #555; font-size: .9rem; }
 h1 {
   margin: .55rem auto .9rem;
-  font-size: clamp(1.8rem, 4.5vw, 2.55rem);
+  font-size: clamp(1.75rem, 3.35vw, 2.05rem);
   font-weight: 650;
   line-height: 1.17;
   letter-spacing: -.025em;
   text-wrap: balance;
 }
+h1 span { display: block; }
 .authors { font-weight: 550; }
 .paper-links { display: flex; justify-content: center; gap: 1.25rem; margin-top: .7rem; }
 
